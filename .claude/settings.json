@@ -1,10 +1,11 @@
 {
   "model": "opus",
   "effortLevel": "medium",
+  "awaySummaryEnabled": false,
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "theme": "dark-ansi",
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false,
-  "awaySummaryEnabled": false
+  "switchModelsOnFlag": true
 }
