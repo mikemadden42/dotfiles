@@ -23,8 +23,16 @@ require("lazy").setup({
         dir = vim.fn.expand("~/src/token"),
         priority = 1000,
         config = function()
-            vim.opt.background = "dark"
-            -- vim.opt.background = "light"
+            -- Follow the macOS light/dark appearance, resolved at startup only.
+            -- Anything that is not macOS-in-light-mode gets the dark variant.
+            local background = "dark"
+            if vim.fn.has("mac") == 1 then
+                vim.fn.system({ "defaults", "read", "-g", "AppleInterfaceStyle" })
+                if vim.v.shell_error ~= 0 then
+                    background = "light"
+                end
+            end
+            vim.opt.background = background
             vim.cmd.colorscheme("token")
         end,
     },
