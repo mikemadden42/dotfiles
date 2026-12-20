@@ -74,8 +74,6 @@ alias vimdiff='nvim -d'
 export EDITOR='nvim'
 export VISUAL='nvim'
 
-export RIPGREP_CONFIG_PATH=$HOME/.config/ripgrep/token-dark.ripgreprc
-
 # Follow the system light/dark appearance, matching bat and ghostty. Resolved at
 # startup only, so toggling appearance applies to new shells. Anything that is
 # not macOS-in-light-mode gets the dark variant.
@@ -83,9 +81,25 @@ _token_variant=dark
 if [[ "$OSTYPE" == darwin* ]] && ! defaults read -g AppleInterfaceStyle &>/dev/null; then
   _token_variant=light
 fi
+# Terminal.app cannot switch profiles automatically, so match its default profile
+# instead of the system appearance. Other profiles keep the system variant.
+if [[ "$TERM_PROGRAM" == Apple_Terminal ]]; then
+  case "$(defaults read com.apple.Terminal 'Default Window Settings' 2>/dev/null)" in
+    token-dark)  _token_variant=dark ;;
+    token-light) _token_variant=light ;;
+  esac
+  export BAT_THEME="token-$_token_variant"
+fi
 
 # fzf token theme (appends token colors to FZF_DEFAULT_OPTS)
 [ -f "$HOME/.config/fzf/token-$_token_variant.zsh" ] && source "$HOME/.config/fzf/token-$_token_variant.zsh"
+
+# ripgrep token theme
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/token-$_token_variant.ripgreprc"
+
+# delta token theme. Overrides delta.features in ~/.gitconfig, which stays as
+# the fallback for processes not started from an interactive shell.
+export DELTA_FEATURES="side-by-side token-$_token_variant"
 
 export GOPATH=$HOME/go
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
