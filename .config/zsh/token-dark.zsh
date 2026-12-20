@@ -9,7 +9,7 @@ zle_highlight=(${zle_highlight:#paste:*} "region:fg=#c3c0b8,bg=#3a3a37" "paste:f
 typeset -gA FAST_HIGHLIGHT_STYLES
 FAST_HIGHLIGHT_STYLES[default]='none'
 FAST_HIGHLIGHT_STYLES[unknown-token]='fg=#d68585'
-FAST_HIGHLIGHT_STYLES[reserved-word]='fg=#f7c699'
+FAST_HIGHLIGHT_STYLES[reserved-word]='fg=#f7c699,bold'
 FAST_HIGHLIGHT_STYLES[alias]='fg=#81a5c4'
 FAST_HIGHLIGHT_STYLES[suffix-alias]='fg=#81a5c4'
 FAST_HIGHLIGHT_STYLES[global-alias]='fg=#81a5c4'
@@ -20,11 +20,11 @@ FAST_HIGHLIGHT_STYLES[precommand]='fg=#f7c699'
 FAST_HIGHLIGHT_STYLES[subcommand]='fg=#f7c699'
 FAST_HIGHLIGHT_STYLES[commandseparator]='fg=#a19c94'
 FAST_HIGHLIGHT_STYLES[hashed-command]='fg=#81a5c4'
-FAST_HIGHLIGHT_STYLES[autodirectory]='fg=#a6a198,underline'
-FAST_HIGHLIGHT_STYLES[path]='fg=#a6a198,underline'
+FAST_HIGHLIGHT_STYLES[autodirectory]='fg=#b3aea5,underline'
+FAST_HIGHLIGHT_STYLES[path]='fg=#b3aea5,underline'
 FAST_HIGHLIGHT_STYLES[path_pathseparator]='fg=#a19c94,underline'
-FAST_HIGHLIGHT_STYLES[path_prefix]='fg=#a6a198,underline'
-FAST_HIGHLIGHT_STYLES[path-to-dir]='fg=#a6a198,underline'
+FAST_HIGHLIGHT_STYLES[path_prefix]='fg=#b3aea5,underline'
+FAST_HIGHLIGHT_STYLES[path-to-dir]='fg=#b3aea5,underline'
 FAST_HIGHLIGHT_STYLES[globbing]='fg=#b195ca'
 FAST_HIGHLIGHT_STYLES[globbing-ext]='fg=#b195ca'
 FAST_HIGHLIGHT_STYLES[history-expansion]='fg=#b195ca'
@@ -41,8 +41,8 @@ FAST_HIGHLIGHT_STYLES[assign]='fg=#c3c0b8'
 FAST_HIGHLIGHT_STYLES[assign-array-bracket]='fg=#8fb78c'
 FAST_HIGHLIGHT_STYLES[redirection]='fg=#b195ca'
 FAST_HIGHLIGHT_STYLES[comment]='fg=#a19c94,italic'
-FAST_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#a6a198'
-FAST_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#a6a198'
+FAST_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#b3aea5'
+FAST_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#b3aea5'
 FAST_HIGHLIGHT_STYLES[variable]='fg=#b195ca'
 FAST_HIGHLIGHT_STYLES[for-loop-variable]='fg=#c3c0b8'
 FAST_HIGHLIGHT_STYLES[for-loop-operator]='fg=#f7c699'
@@ -74,7 +74,7 @@ FAST_HIGHLIGHT_STYLES[subtle-separator]='fg=#8fb78c'
 FAST_HIGHLIGHT_STYLES[subtle-bg]='bg=#4a4030'
 
 # zsh-autosuggestions
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#575755'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6b6b69'
 
 # LS_COLORS (GNU ls, tree, zsh completion)
 export LS_COLORS='di=1;38;2;129;165;196:ln=38;2;177;149;202:or=38;2;214;133;133:mi=9;38;2;214;133;133:so=38;2;143;183;140:pi=38;2;185;157;74:ex=38;2;244;144;111:bd=38;2;125;187;186:cd=38;2;125;187;186:su=1;38;2;214;133;133:sg=1;38;2;185;157;74:tw=1;38;2;143;183;140:ow=4;38;2;129;165;196:st=1;38;2;129;165;196'
@@ -93,9 +93,11 @@ zstyle ':completion:*:warnings' format '%F{#d68585}-- no matches --%f'
 zstyle ':fzf-tab:*' fzf-flags \
   '--color=fg:#c3c0b8,bg:#262624,hl:#f4906f' \
   '--color=fg+:#c3c0b8,bg+:#3a3a37,hl+:#f4906f' \
-  '--color=border:#8a8884,header:#81a5c4,gutter:#262624' \
-  '--color=spinner:#f7c699,info:#a19c94' \
-  '--color=pointer:#f4906f,marker:#8fb78c,prompt:#f4906f'
+  '--color=gutter:#262624,query:#c3c0b8:regular,info:#a19c94' \
+  '--color=border:#8a8884,separator:#8a8884,scrollbar:#8a8884' \
+  '--color=label:#f4906f,prompt:#f4906f,pointer:#f4906f' \
+  '--color=marker:#8fb78c,spinner:#f4906f,header:#a19c94' \
+  '--color=footer:#a19c94'
 zstyle ':fzf-tab:*' default-color $'\033[38;2;195;192;184m'
 zstyle ':fzf-tab:*' group-colors $'\033[38;2;129;165;196m' $'\033[38;2;143;183;140m' $'\033[38;2;247;198;153m' $'\033[38;2;177;149;202m' $'\033[38;2;125;187;186m' $'\033[38;2;244;144;111m' $'\033[38;2;185;157;74m' $'\033[38;2;214;133;133m'
 
