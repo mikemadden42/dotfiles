@@ -41,7 +41,7 @@
   "yaml.format.enable": true,
   "yaml.validate": true,
   // C/C++ settings
-  "C_Cpp.clang_format_style": "Google",
+  "C_Cpp.clang_format_style": "file",
   // Rust settings
   "rust-analyzer.check.command": "clippy",
   "rust-analyzer.check.extraArgs": [

@@ -85,7 +85,7 @@ au BufNewFile *.pl s-^-#!/usr/bin/env perl\r\ruse 5.010;\ruse autodie;\ruse stri
 " http://www.aleksa.org/2013/03/python-friendly-vimrc.html
 let python_highlight_builtins=1
 au FileType python setlocal expandtab foldmethod=indent shiftwidth=4 softtabstop=4 tabstop=4 autoindent cursorline
-au BufNewFile *.py s-^-#!/usr/bin/env python\r\r\import os\rimport sys\r\rdef hello():\r    print 'Hello %s on %s.' % (os.getlogin(), sys.platform)\r\rif __name__ == '__main__':\r    hello()-
+au BufNewFile *.py s-^-#!/usr/bin/env python3\r\r\import os\rimport sys\r\rdef hello():\r    print('Hello %s on %s.' % (os.getlogin(), sys.platform))\r\rif __name__ == '__main__':\r    hello()-
 autocmd BufWritePre *.py execute ':Black'
 
 

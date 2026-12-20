@@ -8,7 +8,9 @@ fish_vi_key_bindings
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 set -gx RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/token-dark.ripgreprc
-set -gx QT_QPA_PLATFORM xcb
+if test (uname) = Linux
+    set -gx QT_QPA_PLATFORM xcb
+end
 
 # PATH configuration
 set -gx PATH $HOME/bin $HOME/go/bin $HOME/rusty-tools $HOME/.cargo/bin $HOME/.local/bin $HOME/opt/flutter/bin $PATH
