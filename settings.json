@@ -11,13 +11,16 @@
   },
   "editor.renderWhitespace": "none",
   "diffEditor.ignoreTrimWhitespace": false,
-  "workbench.colorTheme": "Token Dark",
+  "workbench.colorTheme": "Token Light",
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredLightColorTheme": "Token Light",
+  "workbench.preferredDarkColorTheme": "Token Dark",
   // Terminal settings
   "terminal.integrated.fontSize": 14,
   // Go settings
   "go.formatTool": "goimports",
-  "go.lintTool": "golangci-lint",
-  "go.lintFlags": ["--fast"],
+  "go.lintTool": "golangci-lint-v2",
+  "go.lintFlags": ["--fast-only"],
   "go.vetOnSave": "package",
   "go.useLanguageServer": true,
   // Python settings
