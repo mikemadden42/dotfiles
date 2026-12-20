@@ -25,6 +25,9 @@ while getopts dmh opt; do
 		;;
 	esac
 done
+if ((OPTIND <= $#)); then
+	usage >&2; exit 2
+fi
 
 repo=${ZSH_SCRIPT:A:h}
 
@@ -56,12 +59,15 @@ locate() {
 normalize() {
 	case $1 in
 	.gitconfig) sed -E '/^[[:space:]]*(name|email)[[:space:]]*=/d' "$2" ;;
+	.hgrc) sed -E '/^[[:space:]]*username[[:space:]]*=/d' "$2" ;;
 	.codex/config.toml) awk '/^\[/ { skip = /^\[projects\./ } !skip && NF' "$2" ;;
 	*) cat "$2" ;;
 	esac
 }
 
-files=("${(@f)$(git -C "$repo" ls-files)}") || exit 2
+# NUL-separated, so git does not quote unusual file names.
+list=$(git -C "$repo" ls-files -z) || exit 2
+files=(${(0)list})
 
 same=() drifted=() expected=() missing=()
 for file in $files; do
@@ -69,11 +75,12 @@ for file in $files; do
 	[[ -n $target ]] || continue
 	# Tracked, but deleted from the working tree.
 	[[ -e $repo/$file ]] || continue
-	if [[ ! -e $target ]]; then
+	# A broken symlink is drift, not a missing file.
+	if [[ ! -e $target && ! -L $target ]]; then
 		missing+=($file)
-	elif cmp -s "$repo/$file" "$target"; then
+	elif cmp -s "$repo/$file" "$target" 2>/dev/null; then
 		same+=($file)
-	elif cmp -s <(normalize $file "$repo/$file") <(normalize $file "$target"); then
+	elif [[ -e $target ]] && cmp -s <(normalize $file "$repo/$file") <(normalize $file "$target"); then
 		expected+=($file)
 	else
 		drifted+=($file)

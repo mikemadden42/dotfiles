@@ -48,8 +48,9 @@ directory:
 ./check-drift.zsh -m   # also list files that are not in the home directory
 ```
 
-It exits with 1 if anything has drifted. The git name and email, and Codex's
-per-project trust entries, are expected to differ and don't count.
+It exits with 1 if anything has drifted. The git and Mercurial
+identity, and Codex's per-project trust entries, are expected to differ and
+don't count.
 
 ## GNOME settings
 
