@@ -52,6 +52,19 @@ It exits with 1 if anything has drifted. The git and Mercurial
 identity, and Codex's per-project trust entries, are expected to differ and
 don't count.
 
+To compare just the Codex config from the repository root, filtering out blank
+diff lines, diff headers, and project trust entries:
+
+```sh
+diff .codex/config.toml ~/.codex/config.toml | grep -E '^[<>][[:space:]]*[^[:space:]]' | grep -Ev 'trust_level|projects'
+```
+
+To compare the Claude settings directly:
+
+```sh
+diff .claude/settings.json ~/.claude/settings.json
+```
+
 ## GNOME settings
 
 The Fedora files start with the commands to dump and load them. The AlmaLinux
